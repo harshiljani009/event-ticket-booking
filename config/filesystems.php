@@ -14,6 +14,8 @@ return [
     */
 
     'default' => env('FILESYSTEM_DISK', 'local'),
+    'event_image_path' => 'images/events/',
+    'merchandise_image_path' => 'images/merchandise/',
 
     /*
     |--------------------------------------------------------------------------
