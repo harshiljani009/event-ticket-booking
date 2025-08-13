@@ -1,79 +1,66 @@
-# Laravel Take-Home Assignment
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-## Assignment: Event Ticketing and Merchandise Store
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-Create a Laravel-based web application for a fictional music festival that allows users to view event information, purchase tickets, and buy merchandise. This project should showcase your skills in various aspects of Laravel development.
+## About Laravel
 
----
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-## Requirements
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-### Models and Migrations
-- Create models and migrations for **Events** with fields for date, time, venue, and performers.
-- Implement relationships between events, performers, and categories.
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-### Blade Components
-- Develop a custom Blade component for displaying event information, including a countdown timer to the event date.
-- Create another component for showcasing featured performers with their images and bios.
+## Learning Laravel
 
-### Third-party API Integration
-- Integrate with the Spotify API to display top tracks for performers on their respective event pages.
-- Use Laravel's HTTP client for API requests and implement caching for API responses.
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-### Frontend and Theming
-- Use Laravel Mix to compile and manage frontend assets.
-- The frontend can be very basic Bootstrap elements; it just needs to be functional.
+You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
 
-### Performance and Security
-- Implement caching for the event listings and API calls using Laravel's cache system.
-- Add basic security measures, including CSRF protection and input validation.
-- Use Laravel's authentication system for user management.
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
----
+## Laravel Sponsors
 
-## E-commerce: Payment and Discount Codes
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
-### Payment Gateway Integration (Sandbox Mode)
-- Integrate a payment gateway (Stripe, PayPal, or any other) in **sandbox/test mode** for ticket and merchandise purchases.
-- Implement the following:
-  - Payment initiation from the checkout page.
-  - Handling of payment success and failure callbacks.
-  - Update order/payment status based on payment result.
-  - Use environment variables for credentials and provide setup instructions for sandbox testing.
+### Premium Partners
 
-### Discount Codes
-- Allow users to apply discount codes during checkout.
-- Implement logic to validate discount codes and adjust the final payment amount accordingly.
-- Store discount usage in the database to prevent reuse if applicable.
+- **[Vehikl](https://vehikl.com/)**
+- **[Tighten Co.](https://tighten.co)**
+- **[WebReinvent](https://webreinvent.com/)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
+- **[Cyber-Duck](https://cyber-duck.co.uk)**
+- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+- **[Jump24](https://jump24.co.uk)**
+- **[Redberry](https://redberry.international/laravel/)**
+- **[Active Logic](https://activelogic.com)**
+- **[byte5](https://byte5.de)**
+- **[OP.GG](https://op.gg)**
 
----
+## Contributing
 
-## Bonus Points
-- Implement a RESTful API using Laravel's API resources for retrieving event information.
-- Implement Laravel Horizon for queue management (for background jobs like sending ticket confirmation emails).
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
----
+## Code of Conduct
 
-## Submission Guidelines
-- Create a new branch **development** in the repository and commit the code.
-- Include a README.md file with:
-  - Setup instructions, including how to run migrations and seed the database.
-  - Any packages or dependencies required.
-  - A brief explanation of your approach to the project.
-- If possible, provide a live demo link or instructions for setting up a local environment.
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
----
+## Security Vulnerabilities
 
-## Evaluation Criteria
-- Code quality, structure, and adherence to Laravel best practices.
-- Effective use of Laravel features (Eloquent ORM, middleware, service providers, etc.).
-- Implementation of required features (models, Blade components, etc.).
-- E-commerce integration and payment processing.
-- Implementation of discount code logic.
-- Overall user experience and design considerations.
-- Security and performance optimizations.
-- Proper use of Laravel's testing features.
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
----
+## License
 
-**Good luck! We look forward to reviewing your submission.**
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
