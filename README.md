@@ -1,66 +1,188 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MusicFest Project
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based music festival application with events, performers, merchandise store, and Stripe payments. Integrated with Spotify API for top tracks display and discount code support.
 
-## About Laravel
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Events & Performers
+- Events with date, time, venue, and category.
+- Performers linked to events with images and bios.
+- Countdown timer to event date using Blade component.
+- Featured performers displayed on listing and event pages.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Tech Stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Laravel 10
+- PHP 8.2
+- MySQL
+- Eloquent Relationships
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Dependencies & Packages
+- Stripe (stripe/stripe-php)
+- GuzzleHTTP (guzzlehttp/guzzle) for Spotify API requests
+- Faker (fakerphp/faker) for generating dummy data
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 🛠️ Setup Instructions
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 1. Clone the repository
 
-### Premium Partners
+```bash
+git clone https://github.com/eqpracticals/eq-harshil-j-laravel-practical-12-08-2025.git
+cd eq-harshil-j-laravel-practical-12-08-2025
+```
+### 2. Install dependencies
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+composer install
+npm install
+npm run dev
+```
 
-## Contributing
+### 3. Configure Environment
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cp .env.example .env
+```
+Then update the .env file with your values:
+```bash
+# Stripe API Keys (Test Mode)
+STRIPE_KEY=your_stripe_publishable_key
+STRIPE_SECRET=your_stripe_secret_key
 
-## Code of Conduct
+# Spotify API Keys
+SPOTIFY_CLIENT_ID=your_spotify_client_id
+SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
+SPOTIFY_REDIRECT_URI=http://localhost:8000/callback
+```
+#### How to get your keys:
+#### Stripe:
+- Go to Stripe Dashboard (sign up if needed).
+- Copy your Publishable Key and Secret Key.
+- Paste them in STRIPE_KEY and STRIPE_SECRET.
+#### Spotify:
+- Go to Spotify Developer Dashboard.
+- Create a new app.
+- Copy Client ID and Client Secret.
+- Paste them in SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET.
+- Set the Redirect URI (in Spotify app settings) to http://localhost:8000/callback and in .env as SPOTIFY_REDIRECT_URI.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Security Vulnerabilities
+### 4. Generate Application Key
+```bash
+php artisan key:generate
+```
+### 5. Run Migrations
+```bash
+php artisan migrate
+```
+### 6. Seed Database (Optional)
+```bash
+php artisan db:seed
+```
+### 7. Start Local Server
+```bash
+php artisan serve
+```
+Access the app at http://127.0.0.1:8000
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Additional Notes
+### Discount Codes
+Discounts can be applied to both events and merchandise.
+Usage is tracked to prevent multiple uses if configured.
 
-## License
+### Orders
+Orders are saved after successful payment.
+Emails sent via queue jobs to confirm ticket/merch purchases.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Spotify API
+Displays top tracks for each performer on event detail pages.
+Cached for performance and to minimize API calls.
+
+### Queue System
+Laravel queue used for email notifications.
+Run queue worker:
+```bash
+php artisan queue:work --queue=emails
+```
+
+### Approach
+- Modular Blade components for countdown timers and performer cards.
+- Separate models and migrations for Events, Performers, Categories, Merchandise, Orders, and Discounts.
+- Stripe integrated for test payments with client-side card forms.
+- Spotify API integrated with service class and caching.
+- Discount codes validated both in checkout pages for events and merchandise.
+- Orders saved with user info, product/event details, quantity, discount, and payment status.
+- Queued email notifications for ticket confirmation.
+
+
+## 8. API Reference
+
+The application exposes a RESTful API for retrieving event information. All endpoints return JSON responses.
+
+#### Get All Events
+
+```http
+  GET /api/events
+```
+#### Description:
+Fetches a list of all events along with their categories and performers.
+
+
+#### Get Single Event
+```http
+  GET /api/events/{id}
+```
+#### Description:
+Fetches details for a single event by its ID, including category and performers.
+
+### 9. Project Structure
+```css
+app/
+├── Console/
+│   └── Jobs/
+│       └── SendTicketEmail.php
+├── Http/
+│   ├── Controllers/
+│   │   ├── EventController.php
+│   │   ├── ProfileController.php
+│   │   ├── StoreController.php
+│   │   ├── CheckoutController.php
+│   │   └── Api/
+│   │       └── EventController.php
+│   └── Resources/
+│       └── EventResource.php
+├── Models/
+│   ├── Event.php
+│   ├── Performer.php
+│   ├── Category.php
+│   ├── Product.php
+│   ├── ProductImage.php
+│   ├── Order.php
+│   └── Discount.php
+├── Services/
+│   └── SpotifyService.php
+├── View/Components/
+│   ├── EventCountdown.php
+│   └── FeaturedPerformer.php
+├── config/
+│   ├── stripe.php
+│   └── spotify.php
+routes/
+├── web.php
+├── api.php
+database/
+├── factories/
+│   └── ProductFactory.php
+├── seeders/
+│   ├── EventSeeder.php
+│   ├── PerformerSeeder.php
+│   ├── ProductSeeder.php
+│   ├── DiscountSeeder.php
+│   └── CategorySeeder.php
+```
