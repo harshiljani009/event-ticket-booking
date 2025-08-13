@@ -19,7 +19,6 @@ class Discount extends Model
         'used_by'
     ];
 
-    // Check if discount is valid and applicable for type
     public function isApplicableTo($type)
     {
         return $this->type === $type && $this->is_active;

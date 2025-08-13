@@ -29,7 +29,6 @@ class SendTicketEmail implements ShouldQueue
      */
     public function handle(): void
     {
-        // Send the confirmation email
         Mail::to($this->order->customer_email)
             ->send(new TicketConfirmationMail($this->order));
     }

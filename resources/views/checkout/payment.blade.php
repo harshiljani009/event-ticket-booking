@@ -52,7 +52,6 @@ form.addEventListener('submit', async (e) => {
     if (error) {
         document.getElementById('card-error').textContent = error.message;
     } else if (paymentIntent && paymentIntent.status === 'succeeded') {
-        // Payment succeeded, redirect to success page
         window.location.href = "{{ route('payment.successful') }}" + 
         "?event_id={{ $event->id }}" +
         "&quantity={{ $quantity }}" +

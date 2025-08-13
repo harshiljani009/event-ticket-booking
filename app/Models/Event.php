@@ -21,7 +21,6 @@ class Event extends Model
 
     public function performers()
     {
-        // return $this->belongsToMany(Performer::class)->withTimestamps()->withPivot('deleted_at')->using(EventPerformer::class);
         return $this->belongsToMany(Performer::class);
     }
 }

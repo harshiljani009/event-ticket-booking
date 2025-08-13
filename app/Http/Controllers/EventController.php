@@ -10,7 +10,6 @@ use App\Services\SpotifyService;
 
 class EventController extends Controller
 {
-    // Show all events
     public function index()
     {
         $events = Event::with('category', 'performers')->latest()->get();

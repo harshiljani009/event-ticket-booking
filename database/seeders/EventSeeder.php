@@ -44,7 +44,6 @@ class EventSeeder extends Seeder
                 'image' => $imageUrls[$index]
             ]);
 
-            // Attach 2 random performers
             $performers = Performer::inRandomOrder()->take(2)->pluck('id');
             $event->performers()->attach($performers);
         }

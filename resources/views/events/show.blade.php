@@ -56,8 +56,6 @@
                     <p>No top tracks found</p>
                 @endif
             @endforeach
-
-            <!-- <p class="text-gray-600">This section will show top 10 songs from Spotify API for each performer.</p> -->
         </div>
 
         <!-- Purchase Ticket Button -->

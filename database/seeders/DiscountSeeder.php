@@ -20,10 +20,10 @@ class DiscountSeeder extends Seeder
 
         foreach (range(1, 5) as $i) {
             Discount::create([
-                'code' => strtoupper($faker->lexify('DISCOUNT???')), // e.g. DISCOUNTABC
-                'amount' => $faker->numberBetween(50, 500), // discount in smallest currency unit
+                'code' => strtoupper($faker->lexify('DISCOUNT???')),
+                'amount' => $faker->numberBetween(50, 500),
                 'is_active' => true,
-                'type' => $types[array_rand($types)], // randomly assign type
+                'type' => $types[array_rand($types)],
             ]);
         }
     }

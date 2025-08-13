@@ -30,19 +30,18 @@ class CheckoutController extends Controller
         // Get event
         $event = Event::findOrFail($request->event_id);
         $quantity = $request->quantity;
-        $amount = 100 * $quantity * 100; // Stripe expects amount in cents
+        $amount = 100 * $quantity * 100;
         $discountCode = $request->discount_code ?? null;
         if($discountCode){
             $discount = \App\Models\Discount::where('code', $discountCode)
                         ->where('is_active', true)
                         ->first();
             if($discount){
-                $amount -= $discount->amount * 100; // apply discount
+                $amount -= $discount->amount * 100;
                 $discount->update(['used_by' => auth()->id(), 'is_active' => false]);
             }
         }
 
-        // Create Stripe PaymentIntent
         \Stripe\Stripe::setApiKey(config('stripe.secret'));
         $paymentIntent = \Stripe\PaymentIntent::create([
             'amount' => $amount,
@@ -54,7 +53,6 @@ class CheckoutController extends Controller
             ],
         ]);
 
-        // Pass data to payment page
         return view('checkout.payment', [
             'event' => $event,
             'quantity' => $quantity,
@@ -65,7 +63,6 @@ class CheckoutController extends Controller
 
     public function paymentSuccess(Request $request)
     {
-        // Get data from query parameters
         $eventId = $request->query('event_id');
         $quantity = $request->query('quantity');
         $amount = $request->query('amount');
@@ -88,6 +85,6 @@ class CheckoutController extends Controller
             SendTicketEmail::dispatch($order);
         }
 
-        return view('checkout.success', compact('order')); // Blade view for success page
+        return view('checkout.success', compact('order'));
     }
 }

@@ -37,9 +37,8 @@ class StoreController extends Controller
 
         $product = Product::findOrFail($request->product_id);
         $quantity = $request->quantity;
-        $amount = $product->price * $quantity * 100; // Stripe expects cents
+        $amount = $product->price * $quantity * 100;
 
-        // Apply discount if valid
         $discount = null;
         if ($request->discount_code) {
             $discount = Discount::where('code', $request->discount_code)
@@ -53,7 +52,6 @@ class StoreController extends Controller
             }
         }
 
-        // Create Stripe PaymentIntent
         Stripe::setApiKey(config('stripe.secret'));
         $paymentIntent = PaymentIntent::create([
             'amount' => $amount,
@@ -87,7 +85,7 @@ class StoreController extends Controller
             'product_id' => $productId,
             'quantity' => $quantity,
             'discount_id' => $discountId ?: null,
-            'amount' => $amount * 100, // store in cents if consistent with Stripe
+            'amount' => $amount * 100,
             'payment_status' => 'succeeded',
             'payment_method' => 'stripe',
             'stripe_payment_intent' => $paymentIntent
