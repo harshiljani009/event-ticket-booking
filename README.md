@@ -2,7 +2,6 @@
 
 A Laravel-based music festival application with events, performers, merchandise store, and Stripe payments. Integrated with Spotify API for top tracks display and discount code support.
 
-
 ---
 ## Features
 
@@ -11,8 +10,6 @@ A Laravel-based music festival application with events, performers, merchandise 
 - Performers linked to events with images and bios.
 - Countdown timer to event date using Blade component.
 - Featured performers displayed on listing and event pages.
-
----
 
 ## Tech Stack
 
@@ -58,7 +55,7 @@ STRIPE_SECRET=your_stripe_secret_key
 # Spotify API Keys
 SPOTIFY_CLIENT_ID=your_spotify_client_id
 SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
-SPOTIFY_REDIRECT_URI=http://localhost:8000/callback
+SPOTIFY_REDIRECT_URI=http://127.0.0.1:8000/callback
 ```
 #### How to get your keys:
 #### Stripe:
@@ -70,7 +67,7 @@ SPOTIFY_REDIRECT_URI=http://localhost:8000/callback
 - Create a new app.
 - Copy Client ID and Client Secret.
 - Paste them in SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET.
-- Set the Redirect URI (in Spotify app settings) to http://localhost:8000/callback and in .env as SPOTIFY_REDIRECT_URI.
+- Set the Redirect URI (in Spotify app settings) to http://127.0.0.1:8000/callback and in .env as SPOTIFY_REDIRECT_URI.
 
 
 ### 4. Generate Application Key
@@ -91,48 +88,16 @@ php artisan serve
 ```
 Access the app at http://127.0.0.1:8000
 
-## Additional Notes
-### Discount Codes
-Discounts can be applied to both events and merchandise.
-Usage is tracked to prevent multiple uses if configured.
-
-### Orders
-Orders are saved after successful payment.
-Emails sent via queue jobs to confirm ticket/merch purchases.
-
-### Spotify API
-Displays top tracks for each performer on event detail pages.
-Cached for performance and to minimize API calls.
-
-### Queue System
-Laravel queue used for email notifications.
-Run queue worker:
-```bash
-php artisan queue:work --queue=emails
-```
-
-### Approach
-- Modular Blade components for countdown timers and performer cards.
-- Separate models and migrations for Events, Performers, Categories, Merchandise, Orders, and Discounts.
-- Stripe integrated for test payments with client-side card forms.
-- Spotify API integrated with service class and caching.
-- Discount codes validated both in checkout pages for events and merchandise.
-- Orders saved with user info, product/event details, quantity, discount, and payment status.
-- Queued email notifications for ticket confirmation.
-
-
-## 8. API Reference
+### 8. API Reference
 
 The application exposes a RESTful API for retrieving event information. All endpoints return JSON responses.
 
 #### Get All Events
-
 ```http
   GET /api/events
 ```
 #### Description:
 Fetches a list of all events along with their categories and performers.
-
 
 #### Get Single Event
 ```http
@@ -186,3 +151,33 @@ database/
 │   ├── DiscountSeeder.php
 │   └── CategorySeeder.php
 ```
+---
+
+### Additional Notes
+#### Discount Codes
+Discounts can be applied to both events and merchandise.
+Usage is tracked to prevent multiple uses if configured.
+
+#### Orders
+Orders are saved after successful payment.
+Emails sent via queue jobs to confirm ticket/merch purchases.
+
+#### Spotify API
+Displays top tracks for each performer on event detail pages.
+Cached for performance and to minimize API calls.
+
+#### Queue System
+Laravel queue used for email notifications.
+Run queue worker:
+```bash
+php artisan queue:work --queue=emails
+```
+
+### Approach
+- Modular Blade components for countdown timers and performer cards.
+- Separate models and migrations for Events, Performers, Categories, Merchandise, Orders, and Discounts.
+- Stripe integrated for test payments with client-side card forms.
+- Spotify API integrated with service class and caching.
+- Discount codes validated both in checkout pages for events and merchandise.
+- Orders saved with user info, product/event details, quantity, discount, and payment status.
+- Queued email notifications for ticket confirmation.
